@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-11T08:30:00Z",
+  "sdkVersion": "0.1.0",
+  "sdkTarballUrl": "https://github.com/Lab-Dawn/osta-store/releases/download/sdk-v0.1.0/osta-plugin-sdk-0.1.0.tgz",
+  "extensions": [],
+  "skills": [
+    {
+      "id": "skill:osta-store-author",
+      "kind": "skill",
+      "name": "osta-store-author",
+      "version": "1.0.0",
+      "description": "Osta 팀 스토어·공개 스토어용 스킬, 에이전트, manifest 3(.wlx) 확장 플러그인을 공식 규격·보안·CSP 규칙에 맞춰 제작하고 검증합니다.",
+      "category": "개발",
+      "author": "Osta",
+      "hasScripts": false,
+      "homepage": "https://lab-dawn.github.io/osta-store/llms.txt",
+      "updatedAt": "2026-12-11T08:30:00Z",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "text": "---\nname: osta-store-author\ndescription: Osta 스토어용 스킬(skill), 에이전트(agent), 확장 플러그인(manifest 3 .wlx)을 공식 규격에 맞춰 제작·검증할 때 사용합니다.\n---\n\n# Osta 스토어 제작 스킬\n\n사용자가 Osta용 스킬·에이전트·확장 플러그인 제작을 요청하면 아래 절차를 따릅니다.\n\n## 1. 최신 공식 규격 확인\n1. Osta 안에서 실행 중이면 `store_guide(section: \"full\")` 도구로 최신 제작 규격을 먼저 읽습니다.\n2. 외부 환경(Cursor·Claude Code CLI 등)이면 `https://lab-dawn.github.io/osta-store/llms-full.txt` 또는 `https://lab-dawn.github.io/osta-store/llms.txt`를 조회합니다.\n\n## 2. 유형 결정\n- **에이전트 (`agent`)**: 단일 `~/.claude/agents/<name>.md` 파일 1개. 외부 스킬이나 로컬 파일 의존 금지(자기완결 필수). 512KB 이하.\n- **스킬 (`skill`)**: `~/.claude/skills/<name>/SKILL.md` + 보조 파일 최대 60개, 총 512KB 이하.\n- **확장 플러그인 (`manifest 3`, `.wlx`)**: 전용 UI(`ui/`) · 로컬 호스트(`host/host.mjs`) · 사내 서비스(`service`) 연동 앱. `manifest 1·2` 신규 제작 금지.\n\n## 3. 필수 품질·보안 규칙\n- 이름 규칙: `^[a-z0-9][a-z0-9_-]{0,63}$` (확장은 `publisher.plugin-id`도 허용).\n- 확장 UI는 `script-src 'self'` CSP가 강제되므로 인라인 `<script>`·`eval()`·`<select>` 금지. 외부 `.js` 모듈과 `window.osta.theme()` 토큰 사용.\n- 개인 경로(`/Users/<이름>`, `C:\\Users\\<이름>`) 및 비밀값 하드코딩 금지.\n- 확장 빌드는 `osta-ext init` / `osta-ext pack`으로 manifest·CSP를 자동 검증한 뒤, 로컬 테스트(`개발 중인 확장` / `.wlx` 설치) 또는 팀 스토어(`store_ext`)에 업로드합니다.\n"
+        }
+      ]
+    }
+  ],
+  "agents": []
+}

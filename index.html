@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Osta Developer Docs & Public Store</title>
+  <link rel="describedby" href="./llms.txt" />
+  <style>
+    :root { --bg: #0b0e14; --surface: #131822; --border: #232b3b; --text: #e6edf3; --muted: #93a1b5; --accent: #5b9bff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); word-break: keep-all; }
+    main { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
+    h1 { font-size: 28px; letter-spacing: -0.02em; margin: 0 0 10px; }
+    p { color: var(--muted); margin: 0 0 24px; }
+    .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 24px 0; }
+    .card { display: block; padding: 16px 18px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); text-decoration: none; }
+    .card:hover { border-color: var(--accent); }
+    .card strong { display: block; font-size: 15px; margin-bottom: 4px; color: #fff; }
+    .card span { font-size: 13px; color: var(--muted); }
+    pre { padding: 14px 16px; border-radius: 8px; background: #0f141d; border: 1px solid var(--border); overflow-x: auto; font-size: 13px; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Osta Developer Docs &amp; Public Store</h1>
+    <p>Osta 스킬(skill), 에이전트(agent), 확장 플러그인(manifest 3 · .wlx) 공식 규격과 공개 스토어 카탈로그입니다.</p>
+    <div class="grid">
+      <a class="card" href="./llms.txt"><strong>llms.txt</strong><span>AI 코딩 도구용 표준 인덱스</span></a>
+      <a class="card" href="./llms-full.txt"><strong>llms-full.txt</strong><span>전체 제작 규격 1회 조회용</span></a>
+      <a class="card" href="./catalog.json"><strong>catalog.json</strong><span>공개 스토어 카탈로그 JSON</span></a>
+      <a class="card" href="./docs/store-authoring.md"><strong>store-authoring.md</strong><span>스킬·에이전트·확장 제작 가이드</span></a>
+      <a class="card" href="./docs/extension-sdk.md"><strong>extension-sdk.md</strong><span>SDK · 호환성 · 보안 규격</span></a>
+      <a class="card" href="https://github.com/Lab-Dawn/osta-store"><strong>GitHub Repository</strong><span>PR 등록 · SDK 릴리스 다운로드</span></a>
+    </div>
+    <pre><code>npm i -g https://github.com/Lab-Dawn/osta-store/releases/download/sdk-v0.1.0/osta-plugin-sdk-0.1.0.tgz
+osta-ext init ./my-ext --id my-ext --name "내 확장"
+osta-ext pack ./my-ext</code></pre>
+  </main>
+</body>
+</html>
