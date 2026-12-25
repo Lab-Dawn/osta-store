@@ -1,9 +1,31 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T08:30:00Z",
+  "updatedAt": "2026-12-25T02:55:53Z",
   "sdkVersion": "0.1.0",
   "sdkTarballUrl": "https://github.com/Lab-Dawn/osta-store/releases/download/sdk-v0.1.0/osta-plugin-sdk-0.1.0.tgz",
-  "extensions": [],
+  "extensions": [
+    {
+      "id": "lore-cinema",
+      "name": "시네마",
+      "version": "3.3.0",
+      "description": "세계관과 공용·프로젝트 리소스(인물·장소·오브젝트·스타일·오디오)를 먼저 구축하고, 스토리 → 스토리보드 → 샷 생성·검수 → 타임라인 이어붙이기까지 완성하는 AI 영상 제작 스튜디오",
+      "category": "기타",
+      "author": "Osta (withlab)",
+      "bundleUrl": "https://github.com/Lab-Dawn/osta-store/releases/download/lore-cinema-v3.3.0/lore-cinema-3.3.0.wlx",
+      "sha256": "90f8fcc4e318821c6593ff3df167c0c56cb15d2fcbe98595fb9328ed95679e11",
+      "host": true,
+      "minApp": "0.1.240",
+      "permissions": [
+        "claude-sessions",
+        "claude-tools",
+        "workspace",
+        "notifications",
+        "open-external"
+      ],
+      "homepage": "https://github.com/Lab-Dawn/osta-store/releases/tag/lore-cinema-v3.3.0",
+      "updatedAt": "2026-12-25T02:55:53Z"
+    }
+  ],
   "skills": [
     {
       "id": "skill:osta-store-author",
@@ -24,5 +46,6 @@
       ]
     }
   ],
-  "agents": []
+  "agents": [],
+  "revocations": []
 }

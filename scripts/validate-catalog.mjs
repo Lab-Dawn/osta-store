@@ -49,6 +49,17 @@ for (const [field, kind] of [['skills', 'skill'], ['agents', 'agent']]) {
   }
 }
 
+if (raw.revocations !== undefined) {
+  if (!Array.isArray(raw.revocations)) errors.push('revocations must be an array');
+  else {
+    for (const [i, r] of raw.revocations.entries()) {
+      if (!r?.pluginId) errors.push(`revocations[${i}].pluginId required`);
+      if (!r?.version) errors.push(`revocations[${i}].version required`);
+      if (!r?.reason) errors.push(`revocations[${i}].reason required`);
+    }
+  }
+}
+
 if (errors.length) {
   console.error('catalog.json validation failed:\n- ' + errors.join('\n- '));
   process.exit(1);
